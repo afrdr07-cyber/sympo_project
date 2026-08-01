@@ -1,0 +1,54 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthed() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return request.auth.token.role == 'admin' || request.auth.token.role == 'super-admin' || request.auth.token.admin == true;
+    }
+
+    function isOwner(uid) {
+      return isAuthed() && request.auth.uid == uid;
+    }
+
+    match /certificates/{file} {
+      allow read: if true;
+      allow write: if isAuthed() && isAdmin();
+    }
+
+    match /certificate-templates/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthed() && isAdmin();
+    }
+
+    match /event-images/{eventId}/{file} {
+      allow read: if true;
+      allow write: if isAuthed();
+    }
+
+    match /profile-images/{uid}/{file} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid);
+    }
+
+    match /payment-screenshots/{uid}/{paymentId}/{file} {
+      allow write: if isOwner(uid);
+      allow read: if isOwner(uid) || isAdmin();
+    }
+
+    match /documents/{uid}/{allPaths=**} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid);
+    }
+
+    match /admin/{allPaths=**} {
+      allow read, write: if isAuthed() && isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
