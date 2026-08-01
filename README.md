@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sympo Platform
 
 AI-powered symposium management platform scaffolded with React, Vite, TypeScript, Tailwind CSS, Firebase, and modern component patterns.
@@ -54,3 +55,6 @@ This scaffold provides the main architecture and reusable components for the pla
 - Participant dashboard, event registration, and certificates
 - Admin dashboard, event manager, and analytics
 - AI assistant, coding competition, quiz manager, and certificate generation
+=======
+# sympo_project
+>>>>>>> 55d258a2a0332c3b795dc640f91aafbd80311538
